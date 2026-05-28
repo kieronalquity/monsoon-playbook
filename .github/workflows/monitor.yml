@@ -1,0 +1,48 @@
+name: Monsoon Monitor
+
+on:
+  schedule:
+    # Daily at 09:00 UTC = 14:30 IST. After IMD's morning bulletin window.
+    - cron: "0 9 * * *"
+  workflow_dispatch: {}   # allow manual runs from the Actions tab
+
+permissions:
+  contents: write   # needed to commit updated alert_state.json back to the repo
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run monitor
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          # Optional — leave unset to disable Telegram push.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python monitor.py
+
+      - name: Commit updated alert state
+        run: |
+          if git diff --quiet data/alert_state.json; then
+            echo "No state change — skipping commit."
+            exit 0
+          fi
+          git config user.name "monsoon-monitor"
+          git config user.email "monsoon-monitor@users.noreply.github.com"
+          git add data/alert_state.json
+          git commit -m "chore(monitor): update alert state $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push

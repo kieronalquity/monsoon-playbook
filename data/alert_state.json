@@ -1,0 +1,42 @@
+{
+  "nino34_weekly": {
+    "severity": "concern",
+    "value": 1.0,
+    "prev_value": 0.9,
+    "trend": "worsening",
+    "delta": 0.09999999999999998,
+    "reading_date": "2026-05-20T00:00:00",
+    "last_evaluated": "2026-05-27T13:31:45+00:00",
+    "message": "Ni\u00f1o 3.4 anomaly +1.00\u00b0C \u2014 moderate El Ni\u00f1o."
+  },
+  "oni_monthly": {
+    "severity": "ok",
+    "value": 0.11,
+    "prev_value": -0.15,
+    "trend": "worsening",
+    "delta": 0.26,
+    "reading_date": "2026-03-15T00:00:00",
+    "last_evaluated": "2026-05-27T13:31:45+00:00",
+    "message": "ONI +0.11\u00b0C \u2014 neutral/weak."
+  },
+  "dmi_weekly": {
+    "severity": "concern",
+    "value": -0.34,
+    "prev_value": -0.16,
+    "trend": "worsening",
+    "delta": -0.18000000000000002,
+    "reading_date": "2026-05-24T00:00:00",
+    "last_evaluated": "2026-05-27T13:31:45+00:00",
+    "message": "DMI -0.34\u00b0C \u2014 IOD trending negative. Watch closely; -0.4\u00b0C is alarm."
+  },
+  "imd_country_weighted": {
+    "severity": "ok",
+    "value": 22.79684229670204,
+    "prev_value": 38.61233674359536,
+    "trend": "worsening",
+    "delta": -15.815494446893318,
+    "reading_date": "2026-05-27T00:00:00",
+    "last_evaluated": "2026-05-27T13:31:45+00:00",
+    "message": "All-India cumulative departure +22.8% \u2014 surplus."
+  }
+}

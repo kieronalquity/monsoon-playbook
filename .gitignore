@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+
+# Local-only change log (laptop-specific; the Cloud dashboard doesn't need it)
+data/changes_log.jsonl
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
